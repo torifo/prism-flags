@@ -1,12 +1,4 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
+# PRISMFLAGS - CLI引数一般化事典
 
 <!-- tech-stack:start (auto-generated) -->
 <p align="center">
@@ -16,30 +8,42 @@ npm run dev
   <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
 </p>
 <!-- tech-stack:end -->
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+`-v` は、curl なら通信の中身を詳しく出し、Docker ならボリュームをつなぐ。同じフラグがツールによってどう変わるかを、アルファベットから引いて見比べる事典。
+
+**開く**: https://torifo.github.io/prism-flags/
+
+<p align="center">
+  <img src="docs/images/detail.webp" alt="--verbose の頁。Git・npm・curl での書き方・動作・影響の大きさが表で並ぶ" width="820">
+</p>
+
+## できること
+
+- **引く**: アルファベットを選ぶと、その文字で始まるフラグが並ぶ
+- **見比べる**: Git・Docker・npm・curl・kubectl・Python・Cargo・sed から選び、書き方・動作・影響の大きさを表で並べる
+- **配色**: 黒・紫・白の 3 つ。選んだ配色は端末に残る
+
+## 技術
+
+| | |
+|---|---|
+| 画面 | Next.js 16（静的な書き出し）・React 19・TypeScript・Tailwind CSS v4 |
+| 試験 | Jest |
+| 公開 | GitHub Actions で GitHub Pages へ（`main` への push で動く） |
+
+## 手元で動かす
+
+Node.js 20 以上が要る。
+
+```sh
+npm install
+npm run dev   # → http://localhost:3000/prism-flags/
+npx jest
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+フラグは [src/data/flags.ts](src/data/flags.ts)、ツールは [src/data/tools.ts](src/data/tools.ts) に足す。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 姉妹サイト
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [slate-errors](https://torifo.github.io/slate-errors/) — 放課後の黒板で、HTTP エラーを学び直す
+- [anchor-ports](https://torifo.github.io/anchor-ports/) — ポート番号を、停泊地に見立てて引く
