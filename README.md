@@ -14,7 +14,7 @@
 **開く**: https://torifo.github.io/prism-flags/
 
 <p align="center">
-  <img src="docs/images/detail.webp" alt="--verbose の頁。Git・npm・curl での書き方・動作・影響の大きさが表で並ぶ" width="820">
+  <img src="docs/images/detail.webp" alt="--verbose の頁。Git・npm・curl・Cargo での書き方・動作・影響の大きさが表で並ぶ" width="820">
 </p>
 
 ## できること

@@ -21,15 +21,16 @@ export default async function LetterPage({ params }: { params: Promise<{ letter:
   return (
     <>
       <AlphabetGrid activeLetter={letter} />
-      <div className="px-5 py-4">
-        <p className="text-muted text-[8px] tracking-[0.18em] mb-3">
-          {letter.toUpperCase()} — {flags.length} FLAG{flags.length > 1 ? 'S' : ''}
-        </p>
-        <div className="flex flex-col gap-1">
-          {flags.map(flag => (
-            <FlagCard key={flag.id} flag={flag} letter={letter} />
-          ))}
+      <div className="wrap py-6 md:py-8">
+        <div className="flex items-baseline gap-3">
+          <h1 className="text-2xl font-bold md:text-3xl">{letter.toUpperCase()} のフラグ</h1>
+          <p className="text-sm text-dim">{flags.length} 件</p>
         </div>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {flags.map(flag => (
+            <li key={flag.id}><FlagCard flag={flag} letter={letter} /></li>
+          ))}
+        </ul>
       </div>
     </>
   );

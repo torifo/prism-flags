@@ -1,11 +1,13 @@
 import { Flag } from '@/data/flags';
+import { phrases } from '@/lib/phrases';
+import { ImpactMeter } from './ImpactMeter';
 
 const IMPACT_LABELS: Record<number, string> = {
-  1: 'LOW — 副作用なし',
-  2: 'LOW-MED',
-  3: 'MEDIUM',
-  4: 'HIGH — 注意',
-  5: 'CRITICAL — 破壊的',
+  1: '低い — 副作用なし',
+  2: 'やや低い',
+  3: '中くらい',
+  4: '高い — 注意',
+  5: 'とても高い — 破壊的',
 };
 
 export function FlagDetail({ flag }: { flag: Flag }) {
@@ -13,29 +15,18 @@ export function FlagDetail({ flag }: { flag: Flag }) {
 
   return (
     <div>
-      <h1 className="text-xl font-bold text-primary">
+      <h1 className="text-2xl font-bold whitespace-nowrap text-primary md:text-3xl">
         {flag.short && <span>{flag.short} / </span>}
         <span className="text-purple">{flag.long}</span>
       </h1>
-      <p className="text-dim text-sm mt-1">{flag.summary}</p>
+      <p className="mt-2 leading-7 break-keep wrap-anywhere text-dim">{phrases(flag.summary)}</p>
 
       {/* Impact bar */}
-      <div className="flex items-center gap-3 mt-3">
-        <span className="text-dim text-[9px]">操作の重み</span>
-        <div className="flex gap-1">
-          {Array.from({ length: 5 }, (_, i) => (
-            <span
-              key={i}
-              className="block w-5 h-1.5 rounded-sm"
-              style={{
-                background: i < maxImpact ? 'var(--purple)' : 'var(--bar-off)',
-                boxShadow: i < maxImpact ? '0 0 4px var(--purple)' : 'none',
-              }}
-            />
-          ))}
-        </div>
-        <span className="text-muted text-[8px]">{IMPACT_LABELS[maxImpact]}</span>
-      </div>
+      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-dim">
+        最大の影響度
+        <ImpactMeter impact={maxImpact} />
+        <span>{IMPACT_LABELS[maxImpact]}</span>
+      </p>
     </div>
   );
 }

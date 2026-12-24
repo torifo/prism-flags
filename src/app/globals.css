@@ -1,63 +1,107 @@
 @import "tailwindcss";
 
+/*
+ * Colours that carry text keep 4.5:1 on --bg and --bg2 in every theme.
+ * --purple is for fills and borders, --purple-text is the same hue for words.
+ * --line outlines what can be pressed, --border only separates sections.
+ */
+
 /* ── Theme: Black (default) ── */
 :root,
 [data-theme="black"] {
+  color-scheme: dark;
   --bg:           #050508;
   --bg2:          #0d0d18;
   --bg3:          #1a1a2e;
   --border:       #1f1f35;
+  --line:         #5a5a8a;
   --purple:       #7c3aed;
+  --purple-text:  #8f63f7;
   --purple-light: #a78bfa;
   --purple-dim:   rgba(124, 58, 237, 0.14);
+  --on-purple:    #ffffff;
   --text:         #ffffff;
-  --text-dim:     #6b7280;
-  --text-muted:   #374151;
+  --text-dim:     #9ca3af;
+  --text-muted:   #8a92a0;
   --grid:         rgba(124, 58, 237, 0.04);
-  --bar-off:      #1f1f35;
+  --bar-off:      #34345a;
 }
 
 /* ── Theme: Purple ── */
 [data-theme="purple"] {
+  color-scheme: dark;
   --bg:           #12001f;
   --bg2:          #1e003a;
   --bg3:          #2d0055;
   --border:       #4a0080;
+  --line:         #8240d6;
   --purple:       #c084fc;
+  --purple-text:  #c084fc;
   --purple-light: #e9d5ff;
   --purple-dim:   rgba(192, 132, 252, 0.15);
+  --on-purple:    #12001f;
   --text:         #f3e8ff;
   --text-dim:     #a78bfa;
-  --text-muted:   #7c3aed;
+  --text-muted:   #9b6cf5;
   --grid:         rgba(192, 132, 252, 0.05);
-  --bar-off:      #2d0055;
+  --bar-off:      #5a1a96;
 }
 
 /* ── Theme: White ── */
 [data-theme="white"] {
+  color-scheme: light;
   --bg:           #f8f9fc;
   --bg2:          #ffffff;
   --bg3:          #e5e7eb;
   --border:       #e2e8f0;
+  --line:         #7d879a;
   --purple:       #7c3aed;
+  --purple-text:  #7c3aed;
   --purple-light: #5b21b6;
   --purple-dim:   rgba(124, 58, 237, 0.08);
+  --on-purple:    #ffffff;
   --text:         #0f0f14;
-  --text-dim:     #6b7280;
-  --text-muted:   #9ca3af;
+  --text-dim:     #565e6c;
+  --text-muted:   #666e7c;
   --grid:         rgba(124, 58, 237, 0.05);
-  --bar-off:      #e2e8f0;
+  --bar-off:      #c3cbd8;
+}
+
+@theme {
+  /* Latin comes first: Chrome's Japanese `monospace` has no bold and draws `--` as one line */
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono',
+    'Hiragino Sans', 'BIZ UDGothic', Meiryo, 'Noto Sans JP', monospace;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ── Theme colours as Tailwind colours, so hover: and /40 variants work too ── */
+@theme inline {
+  --color-surface:      var(--bg);
+  --color-surface2:     var(--bg2);
+  --color-surface3:     var(--bg3);
+  --color-theme:        var(--border);
+  --color-line:         var(--line);
+  --color-primary:      var(--text);
+  --color-dim:          var(--text-dim);
+  --color-muted:        var(--text-muted);
+  --color-purple:       var(--purple);
+  --text-color-purple:  var(--purple-text);
+  --color-purple-light: var(--purple-light);
+  --color-purple-dim:   var(--purple-dim);
+  --color-on-purple:    var(--on-purple);
 }
 
 /* ── Base ── */
 html {
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+  font-family: var(--font-mono);
+  scroll-padding-top: 4.5rem; /* clears the sticky header */
 }
 
 body {
   min-height: 100vh;
+  text-wrap: pretty; /* no last line of one or two characters */
   background-color: var(--bg);
   background-image:
     repeating-linear-gradient(
@@ -70,16 +114,70 @@ body {
     );
 }
 
-/* ── Utility classes using CSS vars ── */
-.bg-surface       { background-color: var(--bg); }
-.bg-surface2      { background-color: var(--bg2); }
-.bg-surface3      { background-color: var(--bg3); }
-.border-theme     { border-color: var(--border); }
-.text-primary     { color: var(--text); }
-.text-dim         { color: var(--text-dim); }
-.text-muted       { color: var(--text-muted); }
-.text-purple      { color: var(--purple); }
-.text-purple-light{ color: var(--purple-light); }
-.bg-purple        { background-color: var(--purple); }
-.bg-purple-dim    { background-color: var(--purple-dim); }
-.border-purple    { border-color: var(--purple); }
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--purple-light);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Shared column: the same left and right edge on every page ── */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 70rem;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* ── Anything that can be pressed answers within 60ms and settles in 200ms ── */
+@utility press {
+  touch-action: manipulation;
+  transition: scale .2s var(--ease-out), translate .2s var(--ease-out),
+    color .2s, background-color .2s, border-color .2s, box-shadow .2s;
+  &:active {
+    scale: .97;
+    transition-duration: .06s;
+  }
+}
+
+/* ── Impact meter: five segments ── */
+.meter {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.meter i {
+  width: 14px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--bar-off);
+}
+
+.meter i[data-on]::after {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--purple-text);
+  box-shadow: 0 0 4px var(--purple);
+}
+
+/* In the comparison the light travels through the segments one by one, as far as the impact reaches */
+.compare .meter i[data-on]::after {
+  transform-origin: left;
+  animation: light .35s var(--ease-out) calc(var(--n) * 50ms + 80ms) backwards;
+}
+
+@keyframes light {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

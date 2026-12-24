@@ -1,20 +1,9 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { Flag } from '@/data/flags';
-
-function ImpactDots({ max, impact }: { max: number; impact: number }) {
-  return (
-    <div className="flex gap-1 items-center">
-      <span className="text-muted text-[7px]">影響度</span>
-      {Array.from({ length: max }, (_, i) => (
-        <span
-          key={i}
-          className="w-1.5 h-1.5 rounded-full"
-          style={{ background: i < impact ? 'var(--purple)' : 'var(--bar-off)' }}
-        />
-      ))}
-    </div>
-  );
-}
+import { toolLabel } from '@/data/tools';
+import { phrases } from '@/lib/phrases';
+import { ImpactMeter } from './ImpactMeter';
 
 export function FlagCard({ flag, letter }: { flag: Flag; letter: string }) {
   const maxImpact = Math.max(...flag.tools.map(t => t.impact));
@@ -23,25 +12,28 @@ export function FlagCard({ flag, letter }: { flag: Flag; letter: string }) {
   return (
     <Link
       href={`/flags/${letter}/${flag.id}/`}
-      className="block p-3 rounded border border-transparent border-l-[3px] no-underline
-                 hover:bg-surface2 hover:border-theme transition-all"
-      style={{ borderLeftColor: 'transparent' }}
+      className="press group flex h-full flex-col gap-2 rounded-lg border border-line bg-surface2 p-4 no-underline
+                 hover:-translate-y-0.5 hover:border-purple"
     >
-      <p className="text-primary text-[11px] font-semibold">{displayName}</p>
-      <p className="text-dim text-[9px] mt-0.5">{flag.summary}</p>
-      <div className="flex gap-1 mt-1 flex-wrap">
+      <span className="flex items-center justify-between gap-3 text-primary">
+        <span className="font-bold whitespace-nowrap">{displayName}</span>
+        <ArrowRight size={18} className="shrink-0 text-muted transition duration-200 group-hover:translate-x-1 group-hover:text-purple-light" />
+      </span>
+      <span className="text-[15px] leading-6 break-keep wrap-anywhere text-dim">{phrases(flag.summary)}</span>
+      <span className="mt-auto flex flex-wrap gap-1.5 pt-1">
         {flag.tools.map(t => (
           <span
             key={t.tool}
-            className="bg-purple-dim border border-purple/20 text-purple-light text-[7px] px-1.5 py-0.5 rounded-sm"
+            className="rounded-sm border border-purple/40 bg-purple-dim px-1.5 text-xs leading-5 text-purple-light"
           >
-            {t.tool}
+            {toolLabel(t.tool)}
           </span>
         ))}
-      </div>
-      <div className="mt-1">
-        <ImpactDots max={5} impact={maxImpact} />
-      </div>
+      </span>
+      <span className="flex items-center gap-2 text-xs text-dim">
+        最大の影響度
+        <ImpactMeter impact={maxImpact} />
+      </span>
     </Link>
   );
 }
