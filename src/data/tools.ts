@@ -10,3 +10,7 @@ export const TOOLS = [
 ] as const;
 
 export type ToolId = (typeof TOOLS)[number]['id'];
+
+export function toolLabel(id: ToolId): string {
+  return TOOLS.find(t => t.id === id)?.label ?? id;
+}

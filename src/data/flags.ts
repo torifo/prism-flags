@@ -26,7 +26,7 @@ export const FLAGS: Flag[] = [
     long: '--verbose',
     summary: '詳細な出力・ログを有効にする',
     tools: [
-      { tool: 'git',    syntax: 'git clone -v URL',     description: 'クローン進捗を詳細表示',   impact: 1 },
+      { tool: 'git',    syntax: 'git clone -v URL',     description: 'クローンのログを詳しく表示', impact: 1 },
       { tool: 'npm',    syntax: 'npm install --verbose', description: 'インストールログを詳細出力', impact: 2 },
       { tool: 'curl',   syntax: 'curl -v URL',           description: 'HTTPヘッダ・通信全体を表示', impact: 2 },
       { tool: 'cargo',  syntax: 'cargo build -v',        description: 'コンパイル詳細を表示',      impact: 1 },
@@ -62,7 +62,7 @@ export const FLAGS: Flag[] = [
     summary: '隠しファイルを含むすべての対象を表示・処理',
     tools: [
       { tool: 'git',  syntax: 'git add -A',   description: '変更・削除・未追跡ファイルをすべてステージ', impact: 2 },
-      { tool: 'curl', syntax: 'curl -a URL',   description: 'ファイルに追記モードで出力',               impact: 2 },
+      { tool: 'curl', syntax: 'curl -a -T FILE ftp://HOST/', description: '送り先のファイルに追記（別の意味：--append）', impact: 2 },
     ],
   },
   {
@@ -74,8 +74,8 @@ export const FLAGS: Flag[] = [
     tools: [
       { tool: 'git',    syntax: 'git push -f',           description: 'リモートを強制上書き（破壊的）',         impact: 5 },
       { tool: 'docker', syntax: 'docker rm -f CONTAINER', description: '実行中コンテナを強制削除',              impact: 4 },
-      { tool: 'npm',    syntax: 'npm install --force',   description: 'キャッシュ無視・競合を無視してインストール', impact: 3 },
-      { tool: 'sed',    syntax: 'sed -i -f script FILE',  description: 'スクリプトファイルから読み込み',         impact: 2 },
+      { tool: 'npm',    syntax: 'npm install --force',   description: 'キャッシュと競合を無視してインストール', impact: 3 },
+      { tool: 'sed',    syntax: 'sed -f script FILE',     description: 'スクリプトをファイルから読み込み',         impact: 2 },
     ],
   },
   {
@@ -102,7 +102,7 @@ export const FLAGS: Flag[] = [
     tools: [
       { tool: 'curl',   syntax: 'curl -o file.html URL',       description: 'レスポンスをファイルに保存',          impact: 2 },
       { tool: 'sed',    syntax: 'sed -n -e "p" file > out.txt', description: '（リダイレクトで代替）',              impact: 2 },
-      { tool: 'cargo',  syntax: 'cargo build --out-dir ./bin', description: '成果物の出力ディレクトリを指定',       impact: 2 },
+      { tool: 'cargo',  syntax: 'cargo build --target-dir ./out', description: '生成物を置くフォルダーを指定',      impact: 2 },
     ],
   },
   {
@@ -112,7 +112,8 @@ export const FLAGS: Flag[] = [
     long: '--recursive',
     summary: 'ディレクトリを再帰的に処理する',
     tools: [
-      { tool: 'npm',    syntax: 'npm ls -r',          description: '依存関係を再帰的にリスト表示',         impact: 1 },
+      { tool: 'git',     syntax: 'git rm -r DIR',           description: 'フォルダーを中身ごと削除',             impact: 3 },
+      { tool: 'kubectl', syntax: 'kubectl apply -R -f DIR', description: 'フォルダーの中の設定をまとめて適用', impact: 3 },
     ],
   },
   {
@@ -124,7 +125,7 @@ export const FLAGS: Flag[] = [
     tools: [
       { tool: 'git',  syntax: 'git clone -q URL', description: '進捗出力を抑制',              impact: 1 },
       { tool: 'npm',  syntax: 'npm install -q',   description: 'ログ出力を最小限に抑制',       impact: 1 },
-      { tool: 'curl', syntax: 'curl -q URL',      description: 'プログレス・エラーを非表示',    impact: 1 },
+      { tool: 'curl', syntax: 'curl -s URL',      description: '進み具合とエラーを非表示（-q は設定ファイルを読まない指定）', impact: 1 },
     ],
   },
   {
@@ -135,7 +136,7 @@ export const FLAGS: Flag[] = [
     tools: [
       { tool: 'git',    syntax: 'git clean --dry-run',      description: '削除されるファイルを表示するだけ',           impact: 1 },
       { tool: 'npm',    syntax: 'npm publish --dry-run',    description: 'パッケージ公開の検証（実際には公開しない）', impact: 1 },
-      { tool: 'kubectl',syntax: 'kubectl apply --dry-run=client -f', description: 'リソース適用の検証',              impact: 1 },
+      { tool: 'kubectl',syntax: 'kubectl apply --dry-run=client -f FILE', description: 'リソース適用の検証',              impact: 1 },
     ],
   },
   {
@@ -156,7 +157,7 @@ export const FLAGS: Flag[] = [
     long: '--port',
     summary: 'ポートのマッピングを指定する',
     tools: [
-      { tool: 'docker', syntax: 'docker run -p 8080:80 IMAGE', description: 'ホストポート:コンテナポートをマッピング', impact: 3 },
+      { tool: 'docker', syntax: 'docker run -p 8080:80 IMAGE', description: 'ホストポート:コンテナポートをマッピング（長い名前は --publish）', impact: 3 },
       { tool: 'kubectl',syntax: 'kubectl port-forward pod 8080:80', description: 'ローカルポートをPodに転送',        impact: 2 },
     ],
   },
@@ -191,7 +192,7 @@ export const FLAGS: Flag[] = [
     summary: 'ファイルの変更を監視してリアルタイムで再実行',
     tools: [
       { tool: 'npm',    syntax: 'npm test -- --watch',  description: 'テストをウォッチモードで実行',   impact: 1 },
-      { tool: 'cargo',  syntax: 'cargo watch -x build', description: 'ソース変更時に自動ビルド',       impact: 1 },
+      { tool: 'cargo',  syntax: 'cargo watch -x build', description: 'ソース変更時に自動ビルド（cargo-watch が必要）', impact: 1 },
       { tool: 'kubectl',syntax: 'kubectl get pods -w',  description: 'Podの状態変化をリアルタイム監視', impact: 1 },
     ],
   },
