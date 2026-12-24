@@ -57,7 +57,7 @@ prism-flags/
 - [ ] **Step 1: Next.jsプロジェクトを作成**
 
 ```bash
-cd ~/dev/web/prism-flags
+cd prism-flags
 npx create-next-app@latest . \
   --typescript \
   --tailwind \
