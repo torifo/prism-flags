@@ -47,3 +47,9 @@ npx jest
 
 - [slate-errors](https://torifo.github.io/slate-errors/) — 放課後の黒板で、HTTP エラーを学び直す
 - [anchor-ports](https://torifo.github.io/anchor-ports/) — ポート番号を、停泊地に見立てて引く
+
+## ライセンス
+
+© 2026 torifo. All rights reserved.
+
+無断での利用・改変・再配布はできません。
